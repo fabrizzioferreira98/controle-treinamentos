@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ "Editar pernoite" if pernoite else "Registrar pernoite" }}</h1>
+        <p class="page-subtitle">Registre cobertura de base e pernoites operacionais para cálculo mensal confiável.</p>
+    </div>
+</div>
+
+<form method="post" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <section class="form-section">
+        <h2 class="form-section-title">Lançamento operacional</h2>
+        <p class="form-section-subtitle">Vincule ao tripulante e, quando aplicável, associe à missão correspondente.</p>
+    </section>
+    <label>
+        Tripulante
+        <select name="tripulante_id" required>
+            <option value="">Selecione</option>
+            {% for row in tripulantes %}
+            <option value="{{ row.id }}" {% if pernoite and pernoite.tripulante_id|string == row.id|string %}selected{% endif %}>{{ row.nome }} · {{ row.base }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        Missão relacionada
+        <select name="missao_id">
+            <option value="">Sem vínculo</option>
+            {% for row in missoes %}
+            <option value="{{ row.id }}" {% if pernoite and pernoite.missao_id and pernoite.missao_id|string == row.id|string %}selected{% endif %}>
+                {{ row.codigo_voo }} · {{ row.contratante }} · {{ row.data_inicio|br_date }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Data do pernoite<input type="date" name="data_pernoite" value="{{ pernoite.data_pernoite if pernoite else '' }}" required></label>
+    <label>
+        Tipo de pernoite
+        <select name="tipo_pernoite" required>
+            {% for item in tipo_options %}
+            <option value="{{ item }}" {% if (pernoite and pernoite.tipo_pernoite == item) or (not pernoite and item == 'cobertura_base') %}selected{% endif %}>{{ item.replace('_', ' ')|title }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Quantidade<input type="number" min="1" step="1" name="quantidade" value="{{ pernoite.quantidade if pernoite else 1 }}" required></label>
+    {% if pernoite %}
+    <label>
+        Origem
+        <input type="text" value="{{ (pernoite.origem or 'manual').replace('_', ' ')|title }}" readonly>
+    </label>
+    <label>
+        Estado
+        <input type="text" value="{{ (pernoite.estado or 'ativo').replace('_', ' ')|title }}" readonly>
+    </label>
+    {% endif %}
+    <label class="full-width">
+        Justificativa{% if not pernoite or (pernoite.origem or 'manual') == 'manual' %}*{% endif %}
+        <textarea name="justificativa" {% if not pernoite or (pernoite.origem or 'manual') == 'manual' %}required{% endif %}>{{ pernoite.justificativa if pernoite else '' }}</textarea>
+    </label>
+    <label class="full-width">Observações<textarea name="observacoes">{{ pernoite.observacoes if pernoite else '' }}</textarea></label>
+    {% if pernoite and (pernoite.origem or '') == 'auto_missao' %}
+    <p class="form-section-subtitle full-width">Pernoite derivado de missão é gerado automaticamente e não permite edição manual.</p>
+    {% endif %}
+    <div class="form-actions full-width">
+        {% if not pernoite or (pernoite.origem or 'manual') == 'manual' %}
+        <button type="submit">Salvar</button>
+        {% endif %}
+        <a class="button-link secondary" href="{{ url_for('operacoes.pernoites_list') }}">Voltar</a>
+    </div>
+</form>
+{% endblock %}

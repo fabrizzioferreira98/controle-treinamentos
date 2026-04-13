@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "files": {
+    "backend/src/controle_treinamentos/templates/base.html": "b03370d550466783a6f15f1c0a17ff1674bd525c3589052913db0590484f4285",
+    "backend/src/controle_treinamentos/templates/login.html": "11a2b88afad9a91b7917fe3690c9ad62ad10ff3243e555e478f2cee2f9128295",
+    "backend/src/controle_treinamentos/templates/dashboard.html": "2b5a8aaacc975e597807e347377244ef1d3119ad0fd79adbfd9c5e59fd0aca3b",
+    "backend/src/controle_treinamentos/templates/tripulantes_list.html": "b9f358c952832a39e9fc6a5ffbacb158b4c3c26f26e891ff34974c50f5f07b32",
+    "backend/src/controle_treinamentos/templates/bases/index.html": "6a379bccae5b3cbfc1594fa12e9c62499bb1fe2a2ea6ccf1a509e62bc2306304",
+    "backend/src/controle_treinamentos/static/styles.css": "ebaf6b5a4bbd1eb6b28cb2a6ed561cb0b95b9f1f14fb5b51e2b2d56c90c5c06d"
+  }
+}
